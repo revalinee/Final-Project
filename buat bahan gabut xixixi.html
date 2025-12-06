@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUMI TANI - Login</title>
+    <style>
+        /* --- Variabel untuk mode gelap yaakkk --- */
+        :root {
+            --bg-color: #f0f2f5;
+            --form-bg-color: #ffffff;
+            --text-color: #1c1e21;
+            --primary-color: #42b983; 
+            --input-bg: #f0f2f5;
+            --border-color: #dddfe2;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #18191a;
+            --form-bg-color: #242526;
+            --text-color: #e4e6eb;
+            --primary-color: #4caf50; 
+            --border-color: #3a3b3c;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .left-side {
+            flex: 1;
+           
+            background-image: url('https://images.pexels.com/photos/14348416/pexels-photo-14348416.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        
+        .right-side {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative; 
+        }
+
+        .login-container {
+            background-color: var(--form-bg-color);
+            padding: 2rem 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            opacity: 0; 
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        
+        .login-container.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: var(--text-color);
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #369870;
+        }
+
+        .register-link {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .register-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "☀️";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+            content: "🌙";
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-side">
+        </div>
+        <div class="right-side">
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider round"></div>
+                </label>
+            </div>
+
+            <div class="login-container">
+                <h1>Selamat Datang!</h1>
+                <h1>Bumi Tani</h1>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <input type="text" id="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Kata Sandi" required>
+                    </div>
+                    <button type="submit" class="login-btn">MASUK</button>
+                    <p class="register-link">Belum punya akun? <a href="#">Daftar di sini</a></p>
+                    <div id="error-message" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const toggleSwitch = document.querySelector('#checkbox');
+            const currentTheme = localStorage.getItem('theme');
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const errorMessageDiv = document.getElementById('error-message');
+            const loginContainer = document.querySelector('.login-container');
+
+            // 1. Inisialisasi (Gelap/Terang) ya janggan sampai gak tau
+            if (currentTheme) {
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                if (currentTheme === 'dark') {
+                    toggleSwitch.checked = true;
+                }
+            }
+            toggleSwitch.addEventListener('change', switchTheme, false);
+
+            function switchTheme(e) {
+                if (e.target.checked) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+
+            // 2. Animasi Fade-in untuk Form dengan delay 100 awas sampai salah
+            setTimeout(() => {
+                loginContainer.classList.add('fade-in');
+            }, 100); 
+
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                errorMessageDiv.textContent = '';
+
+                const email = emailInput.value;
+                const password = passwordInput.value;
+                let errors = [];
+
+                if (!email.includes('@')) {
+                    errors.push('Email harus mengandung simbol @.');
+                }
+
+                const hasUpperCase = /[A-Z]/.test(password);
+                const hasLowerCase = /[a-z]/.test(password);
+
+                if (!hasUpperCase || !hasLowerCase) {
+                    errors.push('Kata sandi harus menggunakan kombinasi huruf besar dan kecil.');
+                }
+
+                if (errors.length > 0) {
+                    errorMessageDiv.textContent = errors.join(' ');
+                } else {
+                    alert('Login berhasil!');
+                 
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
